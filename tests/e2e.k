@@ -25,5 +25,16 @@ fn main() {
     // 03: isolated replay
     let r3 = transfer_tus::resume_upload(s2, "1.0.0", 4, "efgh", h2);
     assert(r3.ok && r3.completed);
+    // diagnostic coverage
+    assert(transfer_tus::tus_diagnostic(0) == "ok");
+    assert(transfer_tus::tus_diagnostic(1) == "unsupported_tus_version");
+    assert(transfer_tus::tus_diagnostic(2) == "upload_offset_conflict_409");
+    assert(transfer_tus::tus_diagnostic(3) == "patch_exceeds_upload_length");
+    assert(transfer_tus::tus_diagnostic(4) == "checksum_mismatch_460");
+    assert(transfer_tus::tus_diagnostic(99) == "unknown_tus_error");
+    assert(transfer_tus::tus_diagnostic(-1) == "unknown_tus_error");
+    // edge coverage
+    let e4 = transfer_tus::resume_upload(s2, "1.0.0", 8, "x", 0);
+    assert(!e4.ok && e4.rc == 3 && transfer_tus::tus_diagnostic(e4.rc) == "patch_exceeds_upload_length");
     print("E2E OK");
 }
