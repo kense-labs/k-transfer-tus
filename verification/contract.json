@@ -1,0 +1,8 @@
+{
+  "scope": "tus v1.0.0 可续传协议 PATCH 校验：强制协议版本 1.0.0、偏移精确匹配、校验和验证及完成态原子推进。",
+  "domain": "tus 版本头、当前/请求偏移、分块长度、校验和匹配与总长完成边界。",
+  "mutant": [
+    "req_offset != st.offset",
+    "req_offset > st.offset"
+  ]
+}
