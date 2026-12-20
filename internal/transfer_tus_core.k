@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_tus_core;
 import std;
 
 fn fnv1a(data: const u8[:]) -> u64 {

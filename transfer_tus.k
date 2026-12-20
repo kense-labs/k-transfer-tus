@@ -1,6 +1,6 @@
 namespace transfer_tus;
 import std;
-import .internal.core;
+import .internal.transfer_tus_core;
 
 struct TusSession {
     upload_length: i64  = 0,
@@ -44,7 +44,7 @@ fn resume_upload(
     if st.offset + payload.len > st.upload_length {
         return TusResult { ok: false, rc: 3, new_offset: st.offset, completed: st.completed };
     }
-    if expected_hash != 0 && core::fnv1a(payload) != expected_hash {
+    if expected_hash != 0 && transfer_tus_core::fnv1a(payload) != expected_hash {
         return TusResult { ok: false, rc: 4, new_offset: st.offset, completed: st.completed };
     }
     st.offset += payload.len;
@@ -53,5 +53,5 @@ fn resume_upload(
 }
 
 fn chunk_hash(payload: const u8[:]) -> u64 {
-    return core::fnv1a(payload);
+    return transfer_tus_core::fnv1a(payload);
 }

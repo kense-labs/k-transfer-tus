@@ -1,6 +1,6 @@
 package {
     name = "transfer_tus"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0505 K 可续传协议 (网络服务 / 文件传输)"
