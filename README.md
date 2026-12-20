@@ -1,6 +1,6 @@
 # k-transfer-tus
 
-K0505 · 可续传协议 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0505 · 可续传协议 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 tus v1.0.0 可续传协议 PATCH 校验：强制协议版本 1.0.0、偏移精确匹配、校验和验证及完成态原子推进。
 
@@ -11,7 +11,7 @@ tus v1.0.0 可续传协议 PATCH 校验：强制协议版本 1.0.0、偏移精�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_tus;`：
 
 ```sh
-k add kense-labs/k-transfer-tus --version "^0.1.0"
+k add kense-labs/k-transfer-tus --version "^0.1.1"
 k lock
 k audit
 ```
