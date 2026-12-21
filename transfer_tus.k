@@ -15,11 +15,11 @@ struct TusResult {
     completed:  bool = false,
 }
 
-fn new_session(upload_length: i64) -> TusSession {
+inline fn new_session(upload_length: i64) -> TusSession {
     return TusSession { upload_length: upload_length, offset: 0, completed: upload_length == 0 };
 }
 
-fn tus_diagnostic(rc: i64) -> const u8[:] {
+inline fn tus_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_tus_version"; }
     if rc == 2 { return "upload_offset_conflict_409"; }
@@ -28,7 +28,7 @@ fn tus_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_tus_error";
 }
 
-fn resume_upload(
+inline fn resume_upload(
     st:            TusSession&,
     tus_version:   const u8[:],
     req_offset:    i64,
@@ -52,6 +52,6 @@ fn resume_upload(
     return TusResult { ok: true, rc: 0, new_offset: st.offset, completed: st.completed };
 }
 
-fn chunk_hash(payload: const u8[:]) -> u64 {
+inline fn chunk_hash(payload: const u8[:]) -> u64 {
     return transfer_tus_core::fnv1a(payload);
 }
